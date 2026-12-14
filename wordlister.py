@@ -7,6 +7,7 @@ import sys
 import time
 from itertools import product
 
+length = 1
 update_time = 1.0
 eta = 0
 eta_config = True
@@ -146,7 +147,7 @@ def words_loader( input_value ):
     return words
     
 def generator( words ):
-    length = 1
+    global length
     
     while True:
         for combo in product( words, repeat = length ):
@@ -168,6 +169,10 @@ if __name__ == "__main__":
     parser.add_argument(
         "-n", "--number", type = int,
         default = 10000, help = "maximum number of words generated [default 10000]" 
+    )
+    parser.add_argument(
+        "-g", "--generation", type = int,
+        default = 1, help = "generation level to start yielding words from [default 1]"
     )
     parser.add_argument(
         "-o", "--output", type = str,
@@ -227,6 +232,11 @@ if __name__ == "__main__":
     banner()
     
     config_loader()
+    
+    if args.generation > 0:
+        length = args.generation
+    else:
+        raise argparse.ArgumentTypeError( "generation input must be at least 1" )
 
     if "--eta" in sys.argv:
         eta_config = True
