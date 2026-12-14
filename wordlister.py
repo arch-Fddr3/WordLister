@@ -236,7 +236,8 @@ if __name__ == "__main__":
     if args.generation > 0:
         length = args.generation
     else:
-        raise argparse.ArgumentTypeError( "generation input must be at least 1" )
+        print( "\nerror: generation input must be at least 1", file = sys.stderr )
+        sys.exit( 1 )
 
     if "--eta" in sys.argv:
         eta_config = True
