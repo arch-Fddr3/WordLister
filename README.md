@@ -12,13 +12,15 @@ WordLister is a lightweight Python CLI tool for generating custom wordlists from
 
 - Uppercase, lowercase, and mixed modes (Mixed mode generates uppercase, lowercase, and words with mixed capitalization.)
 
+- Choose which generation to start word generation from
+
 - Custom word limit
+
+- Output file size estimation
 
 - Uses low RAM
 
 - Output to `.txt` file
-
-- Output file size estimation
 
 - Configuration save option for better customization
 
@@ -30,7 +32,13 @@ WordLister is a lightweight Python CLI tool for generating custom wordlists from
 
 ### File .zip
 
-- extract the .zip file in the desired folder 
+- Extract the .zip file in the desired folder
+
+### File .tar.gz
+
+- Extract the archive: `tar -xzf wordlister-x.x.x-linux-x64.tar.gz`
+
+- Make the binary executable: `chmod +x wordlister`
 
 ### From terminal
 
@@ -44,14 +52,30 @@ git clone https://github.com/arch-Fddr3/WordLister.git
 ### Windows usage example
 
 ```bash
-py wordlister.py -i "Lucas 1990 ! @ #" -n 10000 -m -o output.txt
+.\wordlister.exe -i "Lucas 1990 ! @ #" -n 10000 -m -o Lucas.txt
 
 ```
 
 ### Linux usage example
 
 ```bash
-python3 wordlister.py -i "Lucas 1990 ! @ #" -n 10000 -m -o output.txt
+./wordlister -i "Lucas 1990 ! @ #" -n 10000 -m -o Lucas.txt
+
+```
+
+### Python usage example
+
+- Linux
+
+```bash
+python3 wordlister.py -i "Lucas 1990 ! @ #" -n 10000 -m -o Lucas.txt
+
+```
+
+- Windows
+
+```bash
+py wordlister.py -i "Lucas 1990 ! @ #" -n 10000 -m -o Lucas.txt
 
 ```
 
